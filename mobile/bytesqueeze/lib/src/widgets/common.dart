@@ -147,7 +147,103 @@ class PageInsets extends StatelessWidget {
   }
 }
 
-class SurfaceCard extends StatelessWidget {
+class PremiumBackdrop extends StatefulWidget {
+  const PremiumBackdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<PremiumBackdrop> createState() => _PremiumBackdropState();
+}
+
+class _PremiumBackdropState extends State<PremiumBackdrop>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 18),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    return ColoredBox(
+      color: ByteSqueezeColors.canvas,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const DecoratedBox(
+            decoration: BoxDecoration(gradient: ByteSqueezeColors.shellGlow),
+          ),
+          if (!reduceMotion)
+            IgnorePointer(
+              child: RepaintBoundary(
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, _) {
+                    final phase = _controller.value * math.pi;
+                    return Stack(
+                      children: [
+                        Positioned(
+                          top: -190 + math.sin(phase) * 30,
+                          right: -150 + math.cos(phase) * 24,
+                          child: const _AmbientOrb(
+                            size: 430,
+                            color: ByteSqueezeColors.cyan,
+                          ),
+                        ),
+                        Positioned(
+                          bottom: -230 + math.cos(phase) * 38,
+                          left: -170 + math.sin(phase) * 28,
+                          child: const _AmbientOrb(
+                            size: 500,
+                            color: ByteSqueezeColors.deepBlue,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          widget.child,
+        ],
+      ),
+    );
+  }
+}
+
+class _AmbientOrb extends StatelessWidget {
+  const _AmbientOrb({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color.withValues(alpha: .10), color.withValues(alpha: 0)],
+          ),
+        ),
+      );
+}
+
+class SurfaceCard extends StatefulWidget {
   const SurfaceCard({
     super.key,
     required this.child,
@@ -164,38 +260,81 @@ class SurfaceCard extends StatelessWidget {
   final Color? borderColor;
 
   @override
+  State<SurfaceCard> createState() => _SurfaceCardState();
+}
+
+class _SurfaceCardState extends State<SurfaceCard> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final classic = theme.colorScheme.primary == ByteSqueezeColors.blue;
     final compact = theme.visualDensity == VisualDensity.compact;
     final radius = BorderRadius.circular(classic ? 17 : (compact ? 12 : 14));
-    return Material(
-      color: Colors.transparent,
-      borderRadius: radius,
-      clipBehavior: Clip.antiAlias,
-      child: Ink(
-        decoration: BoxDecoration(
-          color: gradient == null ? ByteSqueezeColors.surface : null,
-          gradient: gradient,
-          borderRadius: radius,
-          border: Border.all(
-            color: borderColor ?? ByteSqueezeColors.line,
-            width: .7,
+    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final activeGradient = widget.gradient ??
+        (classic ? null : ByteSqueezeColors.premiumSurface);
+    return MouseRegion(
+      cursor: widget.onTap == null
+          ? SystemMouseCursors.basic
+          : SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedScale(
+        scale: !reduceMotion && _hovered ? 1.008 : 1,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            boxShadow: _hovered && !classic
+                ? const [
+                    BoxShadow(
+                      color: Color(0x52000000),
+                      blurRadius: 32,
+                      offset: Offset(0, 16),
+                    ),
+                    BoxShadow(
+                      color: Color(0x1438D4E7),
+                      blurRadius: 24,
+                    ),
+                  ]
+                : const [
+                    BoxShadow(
+                      color: Color(0x26000000),
+                      blurRadius: 18,
+                      offset: Offset(0, 9),
+                    ),
+                  ],
           ),
-          boxShadow: classic
-              ? const [
-                  BoxShadow(
-                    color: Color(0x25000000),
-                    blurRadius: 16,
-                    offset: Offset(0, 8),
-                  ),
-                ]
-              : const [],
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: Padding(padding: padding, child: child),
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: Ink(
+              decoration: BoxDecoration(
+                color: activeGradient == null
+                    ? ByteSqueezeColors.surface
+                    : null,
+                gradient: activeGradient,
+                borderRadius: radius,
+                border: Border.all(
+                  color: _hovered
+                      ? ByteSqueezeColors.cyan.withValues(alpha: .30)
+                      : widget.borderColor ?? ByteSqueezeColors.line,
+                  width: _hovered ? 1 : .7,
+                ),
+              ),
+              child: InkWell(
+                onTap: widget.onTap,
+                borderRadius: radius,
+                child: Padding(padding: widget.padding, child: widget.child),
+              ),
+            ),
+          ),
         ),
       ),
     );

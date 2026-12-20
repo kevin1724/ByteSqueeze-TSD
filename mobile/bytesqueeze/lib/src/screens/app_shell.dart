@@ -101,8 +101,8 @@ class _AppShellState extends State<AppShell> {
       } else {
         _pageController.animateToPage(
           controller.selectedTab,
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOutCubic,
+          duration: const Duration(milliseconds: 360),
+          curve: Curves.easeOutQuart,
         );
       }
     });
@@ -190,8 +190,7 @@ class _AppShellState extends State<AppShell> {
 
     if (wide) {
       return Scaffold(
-        body: ColoredBox(
-          color: ByteSqueezeColors.canvas,
+        body: PremiumBackdrop(
           child: SafeArea(
             child: Row(
               children: [
@@ -248,8 +247,7 @@ class _AppShellState extends State<AppShell> {
     }
 
     return Scaffold(
-      body: ColoredBox(
-        color: ByteSqueezeColors.canvas,
+      body: PremiumBackdrop(
         child: SafeArea(
           bottom: false,
           child: Column(
@@ -267,8 +265,19 @@ class _AppShellState extends State<AppShell> {
       ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
-          color: Color(0xFF0B1017),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xF20E151E), Color(0xFF080D13)],
+          ),
           border: Border(top: BorderSide(color: ByteSqueezeColors.subtleLine)),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x66000000),
+              blurRadius: 28,
+              offset: Offset(0, -10),
+            ),
+          ],
         ),
         child: SafeArea(
           top: false,
@@ -506,7 +515,24 @@ class _V3Sidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 232,
-      color: ByteSqueezeColors.shell.withValues(alpha: .94),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            ByteSqueezeColors.shell.withValues(alpha: .97),
+            const Color(0xF50A1018),
+            const Color(0xFA080C12),
+          ],
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x52000000),
+            blurRadius: 32,
+            offset: Offset(12, 0),
+          ),
+        ],
+      ),
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -557,9 +583,16 @@ class _V3Sidebar extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
-              color: ByteSqueezeColors.surface,
+              gradient: ByteSqueezeColors.premiumSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: ByteSqueezeColors.subtleLine),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x26000000),
+                  blurRadius: 18,
+                  offset: Offset(0, 8),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -610,46 +643,70 @@ class _SidebarDestination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected
-          ? ByteSqueezeColors.cyan.withValues(alpha: .11)
-          : Colors.transparent,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        gradient: selected
+            ? LinearGradient(
+                colors: [
+                  ByteSqueezeColors.cyan.withValues(alpha: .17),
+                  ByteSqueezeColors.deepBlue.withValues(alpha: .07),
+                ],
+              )
+            : null,
         borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-          child: Row(
-            children: [
-              Icon(
-                selected ? destination.selectedIcon : destination.icon,
-                size: 21,
-                color:
-                    selected ? ByteSqueezeColors.cyan : ByteSqueezeColors.muted,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  destination.label,
-                  style: TextStyle(
-                    color: selected
-                        ? ByteSqueezeColors.ink
-                        : ByteSqueezeColors.softInk,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+        border: Border.all(
+          color: selected
+              ? ByteSqueezeColors.cyan.withValues(alpha: .16)
+              : Colors.transparent,
+        ),
+        boxShadow: selected
+            ? const [
+                BoxShadow(color: Color(0x1538D4E7), blurRadius: 18),
+              ]
+            : const [],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+            child: Row(
+              children: [
+                Icon(
+                  selected ? destination.selectedIcon : destination.icon,
+                  size: 21,
+                  color: selected
+                      ? ByteSqueezeColors.cyan
+                      : ByteSqueezeColors.muted,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    destination.label,
+                    style: TextStyle(
+                      color: selected
+                          ? ByteSqueezeColors.ink
+                          : ByteSqueezeColors.softInk,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    ),
                   ),
                 ),
-              ),
-              if (selected)
-                Container(
-                  width: 5,
-                  height: 5,
-                  decoration: const BoxDecoration(
-                    color: ByteSqueezeColors.cyan,
-                    shape: BoxShape.circle,
+                if (selected)
+                  Container(
+                    width: 5,
+                    height: 5,
+                    decoration: const BoxDecoration(
+                      color: ByteSqueezeColors.cyan,
+                      shape: BoxShape.circle,
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -674,8 +731,17 @@ class _WorkspaceBar extends StatelessWidget {
       height: 58,
       padding: const EdgeInsets.symmetric(horizontal: 26),
       decoration: const BoxDecoration(
-        color: Color(0xB80A0E14),
+        gradient: LinearGradient(
+          colors: [Color(0xEB0D141D), Color(0xC9080D13)],
+        ),
         border: Border(bottom: BorderSide(color: ByteSqueezeColors.subtleLine)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x38000000),
+            blurRadius: 20,
+            offset: Offset(0, 8),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -746,7 +812,9 @@ class _MobileWorkspaceBar extends StatelessWidget {
       height: 52,
       padding: const EdgeInsets.fromLTRB(15, 4, 7, 4),
       decoration: const BoxDecoration(
-        color: Color(0xD90A0E14),
+        gradient: LinearGradient(
+          colors: [Color(0xF20E1620), Color(0xE6080D13)],
+        ),
         border: Border(bottom: BorderSide(color: ByteSqueezeColors.subtleLine)),
       ),
       child: Row(

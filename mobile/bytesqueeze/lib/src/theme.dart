@@ -17,6 +17,8 @@ abstract final class ByteSqueezeColors {
   static const amber = Color(0xFFF3B94F);
   static const danger = Color(0xFFFF7185);
   static const violet = Color(0xFFAC8CFF);
+  static const electric = Color(0xFF77F2FF);
+  static const deepBlue = Color(0xFF536DFE);
 
   static const backdrop = LinearGradient(
     begin: Alignment.topLeft,
@@ -35,6 +37,20 @@ abstract final class ByteSqueezeColors {
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [cyan, blue, violet],
+  );
+
+  static const premiumSurface = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF17212D), Color(0xFF101720), Color(0xFF0D131B)],
+    stops: [0, .48, 1],
+  );
+
+  static const shellGlow = RadialGradient(
+    center: Alignment(.72, -1.05),
+    radius: 1.35,
+    colors: [Color(0x252CE3F2), Color(0x00070A0F)],
+    stops: [0, .72],
   );
 }
 
@@ -69,6 +85,7 @@ abstract final class ByteSqueezeTheme {
         outline: ByteSqueezeColors.line,
       ),
       scaffoldBackgroundColor: ByteSqueezeColors.canvas,
+      splashFactory: InkSparkle.splashFactory,
       visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
       textTheme:
           const TextTheme(
@@ -139,7 +156,7 @@ abstract final class ByteSqueezeTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xFF0B1017),
+        backgroundColor: const Color(0xF20B1017),
         surfaceTintColor: Colors.transparent,
         indicatorColor: primary.withValues(alpha: .16),
         indicatorShape: RoundedRectangleBorder(
@@ -193,6 +210,7 @@ abstract final class ByteSqueezeTheme {
         contentTextStyle: const TextStyle(color: ByteSqueezeColors.ink),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
+        elevation: 14,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -247,6 +265,15 @@ abstract final class ByteSqueezeTheme {
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: primary,
         linearTrackColor: const Color(0xFF242D3A),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+        },
       ),
     );
   }

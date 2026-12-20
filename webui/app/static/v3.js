@@ -667,6 +667,45 @@
     }
   }
 
+  function initializePremiumPresentation() {
+    const atmosphere = document.createElement("div");
+    atmosphere.className = "v3-atmosphere";
+    atmosphere.setAttribute("aria-hidden", "true");
+    atmosphere.innerHTML = "<i></i><i></i><i></i>";
+    body.prepend(atmosphere);
+
+    const premiumSelectors = [
+      ".section-card", ".home-card", ".auto-card", ".beta-card",
+      ".v3-running-card", ".home-metric", ".node-status-box",
+      ".smart-preset-card", ".wizard-ai-setup-card", ".audio-track-card"
+    ].join(",");
+    const decorate = root => {
+      if (root instanceof HTMLElement && root.matches(premiumSelectors)) {
+        root.classList.add("v3-premium-surface");
+      }
+      if (root instanceof Element) {
+        root.querySelectorAll(premiumSelectors).forEach(element => element.classList.add("v3-premium-surface"));
+      }
+    };
+    decorate(document);
+    const main = document.querySelector("main");
+    if (main) {
+      new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(decorate)))
+        .observe(main, { childList: true, subtree: true });
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return;
+    let pointerFrame = 0;
+    document.addEventListener("pointermove", event => {
+      if (pointerFrame) return;
+      pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = 0;
+        body.style.setProperty("--v3-pointer-x", `${(event.clientX / window.innerWidth * 100).toFixed(1)}%`);
+        body.style.setProperty("--v3-pointer-y", `${(event.clientY / window.innerHeight * 100).toFixed(1)}%`);
+      });
+    }, { passive: true });
+  }
+
   decorateNavigation();
   injectTopbar();
   injectOperationsDock();
@@ -678,6 +717,7 @@
   applyLibrarySearch();
   addWizardProgress();
   enhanceWizardPage();
+  initializePremiumPresentation();
   initializeInterfaceMotion();
   document.title = `ByteSqueeze · ${currentRoute.label}`;
   body.classList.add("v3-ready");
