@@ -165,8 +165,8 @@ class _PremiumBackdropState extends State<PremiumBackdrop>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 18),
-    )..repeat(reverse: true);
+      duration: const Duration(milliseconds: 1100),
+    )..forward();
   }
 
   @override
