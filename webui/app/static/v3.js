@@ -694,7 +694,9 @@
         .observe(main, { childList: true, subtree: true });
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return;
+    const touchInput = !window.matchMedia("(pointer: fine)").matches;
+    if (touchInput) body.classList.add("v3-touch");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || touchInput) return;
     let pointerFrame = 0;
     document.addEventListener("pointermove", event => {
       if (pointerFrame) return;

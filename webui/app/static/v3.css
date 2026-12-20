@@ -237,6 +237,7 @@ body.ui-v3 .skeleton::after,body.ui-v3 [data-loading="true"]::after{position:abs
   body.ui-v3 .auto-layout{grid-template-columns:1fr}body.ui-v3 .auto-layout>aside{display:contents}body.ui-v3 .auto-overview{grid-template-columns:78px 1fr}body.ui-v3 .auto-checks,body.ui-v3 .auto-steps{display:flex;gap:5px;overflow-x:auto}body.ui-v3 .auto-check,body.ui-v3 .auto-step{flex:0 0 180px}body.ui-v3 .policy-grid{grid-template-columns:1fr 1fr}body.ui-v3 .policy-wide{grid-column:1/-1}body.ui-v3 #documentation{order:10}
   body.ui-v3 .wizard-heading .file-chip{display:none}body.ui-v3 .v3-workflow-steps{overflow-x:auto}body.ui-v3 .v3-workflow-step{min-width:105px}body.ui-v3 .wizard-ai-setup-card{min-height:38px}body.ui-v3 .wizard-ai-setup-copy .eyebrow,body.ui-v3 .wizard-ai-setup-actions .ai-model-chip{display:none}body.ui-v3 .wizard-layout{grid-template-columns:1fr}body.ui-v3 .wizard-layout>aside{position:static}body.ui-v3 .smart-preset-grid,body.ui-v3 .simple-grid,body.ui-v3 .wizard-form-grid{grid-template-columns:1fr 1fr}
   body.ui-v3 .settings-shell{display:block}body.ui-v3 .settings-section-nav{position:static;display:grid;gap:0;margin-bottom:8px;padding:0;border:1px solid var(--v3-border);border-radius:10px;overflow:hidden;background:var(--v3-surface)}body.ui-v3 .settings-section-link,body.ui-v3 .settings-section-sublink{min-height:50px;padding:9px 36px 9px 12px;border-bottom:1px solid var(--v3-border);border-left:0;border-radius:0}body.ui-v3 .settings-section-link:last-child{border-bottom:0}body.ui-v3 .settings-section-link::before{position:absolute;right:13px;color:var(--v3-muted);content:"›";font-size:20px}body.ui-v3 .settings-section-link-active{background:var(--v3-cyan-soft)}body.ui-v3 .settings-section-link-active::after{inset:10px auto 10px 0}body.ui-v3 .settings-section-link span{max-width:80%}body.ui-v3 .v3-settings-search{margin-bottom:8px}body.ui-v3 .settings-ai-shortcut{display:none}body.ui-v3 .settings-grid{grid-template-columns:1fr}body.ui-v3 .settings-grid>.settings-wide{grid-column:auto}body.ui-v3 .settings-grid>.section-card{min-width:0;overflow:hidden}body.ui-v3 .output-container-setting>.row{grid-template-columns:1fr;align-items:start;gap:6px}body.ui-v3 .output-container-setting>.row>select{max-width:100%}
+  body.ui-v3::after{opacity:.11}body.ui-v3 .v3-atmosphere i{width:88vw;opacity:.075;filter:blur(74px)}body.ui-v3 .v3-premium-surface:hover{box-shadow:var(--v3-shadow-sm)}
 }
 
 /* Narrow phones */
@@ -322,8 +323,7 @@ body.ui-v3 .v3-reveal.is-visible{filter:none;transform:none}
 @keyframes v3-command-arrive{from{opacity:0;transform:translateY(18px) scale(.965);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes v3-page-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-@media (hover:none){body.ui-v3 .v3-premium-surface:hover{transform:none}}
-@media (max-width:900px){body.ui-v3::after{opacity:.11}body.ui-v3 .v3-atmosphere i{width:88vw;opacity:.075;filter:blur(74px)}body.ui-v3 .v3-premium-surface:hover{box-shadow:var(--v3-shadow-sm)}}
+body.ui-v3.v3-touch .v3-premium-surface:hover{transform:none}
 body.ui-v3.v3-reduced-motion .v3-atmosphere{display:none}
 
 /* Audio operations ------------------------------------------------------- */
