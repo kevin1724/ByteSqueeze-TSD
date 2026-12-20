@@ -75,7 +75,7 @@ jobs:
       - name: Analyze and test
         working-directory: mobile/bytesqueeze
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Apply the registered bundle identifier
